@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- segurança simples: a página só carrega os arquivos dela mesma -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'self' file:">
+    <meta name="referrer" content="no-referrer">
+    <title>OmegaTech - Assistência Técnica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- marca d'água com meu nome, fica no fundo da página -->
+    <div class="marca-dagua">Lazaro Silva de Oliveira</div>
+
+    <!-- topo do sistema -->
+    <header class="topo">
+        <div class="marca">
+            <h1>OmegaTech Assistência Técnica</h1>
+            <p>Manutenção de impressoras e computadores</p>
+            <span class="selo">Controle de ordens de serviço</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- resumo rápido (dashboard) -->
+        <section class="dashboard">
+            <div class="card">
+                <span>Total de ordens</span>
+                <strong id="totalOrdens">0</strong>
+            </div>
+            <div class="card">
+                <span>Em andamento</span>
+                <strong id="ordensAndamento">0</strong>
+            </div>
+            <div class="card">
+                <span>Concluídas</span>
+                <strong id="ordensConcluidas">0</strong>
+            </div>
+            <div class="card destaque">
+                <span>Faturamento estimado</span>
+                <strong id="faturamento">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <!-- formulário para cadastrar uma ordem nova -->
+        <section class="painel">
+            <h2>Nova ordem de serviço</h2>
+            <form id="formOrdem" class="formulario">
+                <label>Cliente
+                    <input type="text" id="cliente" placeholder="Nome do cliente" maxlength="80" autocomplete="off" required>
+                </label>
+                <label>Telefone
+                    <input type="tel" id="telefone" placeholder="(11) 99999-0000" maxlength="20" pattern="[0-9()\-\s+]{8,20}" autocomplete="off" required>
+                </label>
+                <label>Equipamento
+                    <input type="text" id="equipamento" placeholder="Ex.: Impressora Epson L3250" maxlength="80" autocomplete="off" required>
+                </label>
+                <label>Problema relatado
+                    <input type="text" id="problema" placeholder="Ex.: Não puxa o papel" maxlength="200" autocomplete="off" required>
+                </label>
+                <label>Valor do serviço (R$)
+                    <input type="number" id="valor" min="0" max="100000" step="0.01" placeholder="150,00" autocomplete="off" required>
+                </label>
+                <label>Status
+                    <select id="status">
+                        <option value="Aberta">Aberta</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Aguardando peça">Aguardando peça</option>
+                        <option value="Concluída">Concluída</option>
+                    </select>
+                </label>
+                <br>
+                <button type="submit" class="botao-principal">Cadastrar ordem</button>
+            </form>
+        </section>
+
+        <!-- lista com todas as ordens -->
+        <section class="painel">
+            <h2>Ordens de serviço</h2>
+
+            <div class="filtros">
+                <input type="search" id="busca" placeholder="Buscar por cliente, equipamento ou problema" maxlength="80" autocomplete="off">
+                <select id="filtroStatus">
+                    <option value="">Todos os status</option>
+                    <option value="Aberta">Aberta</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Aguardando peça">Aguardando peça</option>
+                    <option value="Concluída">Concluída</option>
+                </select>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Equipamento</th>
+                            <th>Problema</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaOrdens">
+                        <!-- as linhas são criadas pelo app.js -->
+                    </tbody>
+                </table>
+                <p id="vazio" class="vazio" hidden>Nenhuma ordem encontrada.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- rodapé fixo -->
+    <footer class="rodape">
+        OmegaTech Assistência Técnica - desenvolvido por <strong>Lazaro Silva de Oliveira</strong>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
