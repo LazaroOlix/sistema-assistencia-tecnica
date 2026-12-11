@@ -1,0 +1,298 @@
+/* Sistema OmegaTech - folha de estilos */
+/* Feito por Lazaro Silva de Oliveira */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef1f5;
+    color: #333333;
+    font-size: 15px;
+    padding-bottom: 60px; /* espaço para o rodapé fixo */
+}
+
+/* marca d'água suave no fundo da página */
+.marca-dagua {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    font-size: 52px;
+    font-weight: bold;
+    color: rgba(31, 78, 140, 0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* topo da página */
+.topo {
+    background-color: #1f4e8c;
+    color: #ffffff;
+    padding: 18px 30px;
+    border-bottom: 4px solid #163a68;
+}
+
+.marca h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.marca p {
+    font-size: 14px;
+    color: #d6e4f5;
+}
+
+.selo {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #163a68;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 3px;
+}
+
+.container {
+    width: 1100px;
+    max-width: 96%;
+    margin: 25px auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* cartões do resumo */
+.dashboard {
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card {
+    float: left;
+    width: 23.5%;
+    margin-right: 2%;
+    background-color: #ffffff;
+    border: 1px solid #c9d3e0;
+    border-top: 4px solid #1f4e8c;
+    padding: 16px;
+    text-align: center;
+}
+
+.card:last-child {
+    margin-right: 0;
+}
+
+.card span {
+    display: block;
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.card strong {
+    font-size: 28px;
+    color: #1f4e8c;
+}
+
+.card.destaque {
+    background-color: #1f4e8c;
+    border-color: #163a68;
+}
+
+.card.destaque span {
+    color: #d6e4f5;
+}
+
+.card.destaque strong {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+/* caixas brancas das seções */
+.painel {
+    background-color: #ffffff;
+    border: 1px solid #c9d3e0;
+    padding: 20px;
+    margin-bottom: 20px;
+    clear: both;
+}
+
+.painel h2 {
+    font-size: 19px;
+    color: #1f4e8c;
+    border-bottom: 2px solid #e3e9f2;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+/* formulário de cadastro */
+.formulario label {
+    display: inline-block;
+    width: 32%;
+    margin-right: 1%;
+    margin-bottom: 14px;
+    vertical-align: top;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444444;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px;
+    border: 1px solid #b8c4d4;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: normal;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+input:focus,
+select:focus {
+    border-color: #1f4e8c;
+    outline: none;
+}
+
+.botao-principal {
+    background-color: #1f4e8c;
+    color: #ffffff;
+    border: 1px solid #163a68;
+    border-radius: 3px;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-principal:hover {
+    background-color: #2a63ad;
+}
+
+/* busca e filtro acima da tabela */
+.filtros {
+    margin-bottom: 14px;
+}
+
+.filtros input {
+    display: inline-block;
+    width: 55%;
+    margin-top: 0;
+    margin-right: 10px;
+}
+
+.filtros select {
+    display: inline-block;
+    width: 30%;
+    margin-top: 0;
+}
+
+/* tabela de ordens */
+.tabela-responsiva {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+th {
+    background-color: #1f4e8c;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px;
+    font-size: 13px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #dde4ee;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f4f7fb;
+}
+
+tbody tr:hover {
+    background-color: #e8eff8;
+}
+
+.status-select {
+    margin-top: 0;
+    min-width: 145px;
+    padding: 7px;
+}
+
+.botao-excluir {
+    background-color: #ffffff;
+    color: #b42318;
+    border: 1px solid #b42318;
+    border-radius: 3px;
+    padding: 7px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #b42318;
+    color: #ffffff;
+}
+
+.vazio {
+    text-align: center;
+    color: #777777;
+    padding: 22px 0 6px;
+}
+
+/* rodapé fixo com o nome do autor */
+.rodape {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #163a68;
+    color: #d6e4f5;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px;
+    z-index: 2;
+}
+
+.rodape strong {
+    color: #ffffff;
+}
+
+/* ajuste para telas menores */
+@media (max-width: 800px) {
+    .card {
+        width: 48%;
+        margin-bottom: 12px;
+    }
+
+    .formulario label {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .filtros input,
+    .filtros select {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .marca-dagua {
+        font-size: 30px;
+    }
+}
